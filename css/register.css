@@ -1,0 +1,418 @@
+/* ===========================================
+   REGISTER PAGE STYLES - FULLY RESPONSIVE
+   =========================================== */
+ body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+/* Override body styles specifically for register page */
+body.register-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('../assets/register-bg.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;          /* Allow vertical scrolling if needed */
+    overflow-x: hidden;        /* Prevent horizontal scrolling */
+    padding: 20px;             /* Padding on all sides */
+}
+
+/* Back button in top-left corner */
+.back-button {
+    position: fixed;          /* Fixed position on screen */
+    top: 20px;                /* 20px from top */
+    left: 20px;               /* 20px from left */
+    z-index: 1000;            /* Stay above other content */
+}
+
+/* Back button link styling */
+.back-button a {
+    display: flex;            /* Use flexbox for centering */
+    align-items: center;      /* Center vertically */
+    justify-content: center;  /* Center horizontally */
+    width: 50px;              /* Circle width */
+    height: 50px;             /* Circle height */
+    background-color: #0044cc; /* Dark blue background */
+    color: white;             /* White icon color */
+    border-radius: 50%;       /* Make it circular */
+    text-decoration: none;    /* Remove underline */
+    font-size: 20px;          /* Icon size */
+    transition: all 0.3s ease; /* Smooth hover transition */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Add shadow */
+}
+
+/* Back button hover effect */
+.back-button a:hover {
+    background-color: #001d9e; /* Darker blue on hover */
+    transform: scale(1.1);     /* Slightly enlarge on hover */
+}
+
+/* 🔧 MAIN FIX: Container with proper centering */
+.register-container {
+    display: flex;            
+    flex-direction: column;   /* Stack heading and form vertically */
+    justify-content: center;  
+    align-items: center;      
+    width: 100%;              
+    max-width: 600px;         /* Maximum width */
+    margin: auto;             /* Center horizontally and vertically */
+    gap: 25px;                /* Space between heading and form */
+}
+
+/* 🔧 FIXED: Register heading - Now properly responsive */
+.register-container h1 {
+    text-align: center;       
+    color: white;             
+    font-size: clamp(32px, 5vw, 48px); /* Responsive font size: min 32px, ideal 5% viewport, max 48px */
+    font-weight: 900;         
+    margin: 0;                /* Remove default margin */
+    letter-spacing: 8px;      
+    width: 100%;              
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3); /* Add shadow for better visibility */
+    padding: 0 20px;          /* Padding on sides for mobile */
+}
+
+/* White form section */
+.register-section {
+    background-color: white;  
+    padding: 40px;            
+    border-radius: 15px;      
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+    width: 100%;              
+    box-sizing: border-box;   /* Include padding in width */
+}
+
+/* Form styling */
+form {
+    display: flex;            
+    flex-direction: column;   
+    gap: 20px;                
+}
+
+/* Row for first and last name */
+.name-row {
+    display: flex;            
+    gap: 20px;                
+}
+
+/* Individual name field container */
+.name-field {
+    flex: 1;                  
+    display: flex;            
+    flex-direction: column;   
+}
+
+/* Form label styling */
+label {
+    font-size: 16px;          
+    font-weight: bold;        
+    color: #333;              
+    margin-bottom: 5px;       
+}
+
+/* Input field styling */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 15px;            
+    border: 2px solid #ddd;   
+    border-radius: 8px;       
+    font-size: 16px;          
+    transition: all 0.3s ease; 
+    background-color: #f9f9f9; 
+    box-sizing: border-box;   
+}
+
+/* Placeholder styling - consistent font size */
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    font-size: 16px;          
+    color: #999;              
+    opacity: 1;               
+}
+
+/* Input focus effects */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;            
+    border-color: #0044cc;    
+    background-color: white;  
+    box-shadow: 0 0 0 3px rgba(0, 68, 204, 0.1); /* Blue glow */
+}
+
+/* Submit button styling */
+button[type="submit"] {
+    background-color: #0044cc; 
+    color: white;             
+    padding: 15px 30px;       
+    border: none;             
+    border-radius: 8px;       
+    font-size: 18px;          
+    font-weight: bold;        
+    cursor: pointer;          
+    transition: all 0.3s ease; 
+    margin-top: 10px;         
+    align-self: center;       
+    width: 150px;             
+}
+
+/* Submit button hover effect */
+button[type="submit"]:hover {
+    background-color: #001d9e; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 15px rgba(0, 68, 204, 0.3); 
+}
+
+/* Submit button active (clicked) state */
+button[type="submit"]:active {
+    transform: translateY(0); 
+}
+
+/* Disabled button state */
+button[type="submit"]:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN - DESKTOP VARIATIONS
+   =========================================== */
+
+/* Large desktops (1920px and above) */
+@media screen and (min-width: 1920px) {
+    .register-container h1 {
+        font-size: 56px;
+        letter-spacing: 12px;
+    }
+    
+    .register-section {
+        padding: 50px;
+    }
+}
+
+/* Standard desktops (1200px to 1919px) */
+@media screen and (min-width: 1200px) and (max-width: 1919px) {
+    .register-container h1 {
+        font-size: 48px;
+        letter-spacing: 10px;
+    }
+    
+    .register-section {
+        padding: 45px;
+    }
+}
+
+/* Smaller desktops and laptops (992px to 1199px) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .register-container {
+        max-width: 550px;
+        gap: 20px;
+    }
+    
+    .register-container h1 {
+        font-size: 42px;
+        letter-spacing: 8px;
+    }
+    
+    .register-section {
+        padding: 40px;
+    }
+}
+
+/* Small laptops and large tablets (768px to 991px) */
+@media screen and (max-width: 991px) {
+    .register-container {
+        max-width: 500px;
+        gap: 20px;
+    }
+    
+    .register-container h1 {
+        font-size: 38px;
+        letter-spacing: 6px;
+    }
+    
+    .register-section {
+        padding: 35px;
+    }
+}
+
+/* Tablets (768px to 991px) */
+@media screen and (max-width: 768px) {
+    body.register-page {
+        padding: 15px;
+    }
+    
+    .register-container {
+        max-width: 450px;
+        gap: 15px;
+    }
+    
+    .register-container h1 {
+        font-size: 34px;
+        letter-spacing: 5px;
+    }
+    
+    .register-section {
+        padding: 30px 25px;
+    }
+    
+    .name-row {
+        flex-direction: column; 
+        gap: 15px;
+    }
+    
+    form {
+        gap: 18px;
+    }
+}
+
+/* Mobile devices (481px to 767px) */
+@media screen and (max-width: 600px) {
+    body.register-page {
+        padding: 15px 10px;
+    }
+    
+    .register-container {
+        gap: 15px;
+    }
+    
+    .register-container h1 {
+        font-size: 28px;
+        letter-spacing: 4px;
+    }
+    
+    .register-section {
+        padding: 25px 20px;
+    }
+    
+    form {
+        gap: 15px;
+    }
+    
+    label {
+        font-size: 14px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+        font-size: 15px;
+    }
+    
+    button[type="submit"] {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+
+/* Small mobile devices (480px and below) */
+@media screen and (max-width: 480px) {
+    .register-container h1 {
+        font-size: 26px;
+        letter-spacing: 3px;
+    }
+    
+    .register-section {
+        padding: 20px 15px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+        font-size: 14px;
+    }
+    
+    button[type="submit"] {
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    .back-button a {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
+/* Extra small mobile devices (360px and below) */
+@media screen and (max-width: 360px) {
+    .register-container h1 {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+    
+    .register-section {
+        padding: 18px 12px;
+    }
+}
+
+/* Height-based media queries for short screens */
+@media screen and (max-height: 700px) {
+    body.register-page {
+        padding: 10px;
+    }
+    
+    .register-container {
+        gap: 15px;
+    }
+    
+    .register-container h1 {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+    
+    .register-section {
+        padding: 25px;
+    }
+    
+    form {
+        gap: 15px;
+    }
+}
+
+@media screen and (max-height: 600px) {
+    .register-container h1 {
+        font-size: 28px;
+        letter-spacing: 4px;
+    }
+    
+    .register-section {
+        padding: 20px;
+    }
+    
+    form {
+        gap: 12px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 10px;
+    }
+}
